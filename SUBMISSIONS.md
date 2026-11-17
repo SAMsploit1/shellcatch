@@ -14,6 +14,8 @@ Site: https://samsploit1.github.io/shellcatch/
 | 2026-11-05 | Detection content + write-up | web-to-shell migrated to Wazuh 5.0 (Sigma rules, correlation monitors, tested on rc2) | [detections/web-to-shell/wazuh5](detections/web-to-shell/wazuh5) · [draft post](content/blog-wazuh5-migration.md) | Built and validated on a live 5.0.0-rc2 lab; not yet committed or published |
 | 2026-11-06 | Ops content | wazuh-selfmon: Wazuh self-monitoring pack (probe, canary, out-of-band alerts, rules 100800-100819) | [detections/wazuh-selfmon](detections/wazuh-selfmon) | Built; 22/22 logtest, 7 fault scenarios reproduced on Azure 4.14.9; Published 2026-11-06 — [post](https://samsploit1.github.io/posts/wazuh-selfmon.html) · repo 35f653b |
 
+| 2026-11-17 | Detection content + write-up | Hunting the Optimizely JavaScript supply-chain attack with Wazuh | [PR #131](https://github.com/wazuh/integrations/pull/131) · [write-up](https://samsploit1.github.io/posts/optimizely-wazuh.html) | Open upstream. Wazuh 4.14.10 manager lab passed 9/9 fixture checks and produced two live rule 100980 alerts. |
+
 ---
 
 ## Contribution 1 — Web-to-shell detection
@@ -148,6 +150,16 @@ via webhook. Optional rate-limited repair.
 
 **Next:** review [draft post](content/blog-wazuh-selfmon.md); dashboard + screenshots; decide whether to offer it to
 `wazuh/integrations` (needs the README template), but only when Vigan says so.
+
+
+## Contribution 6 — Optimizely campaign CSP detection (2026-11-17)
+
+**Type:** Wazuh ruleset, reproducible lab, and community write-up
+**Upstream:** [wazuh/integrations #131](https://github.com/wazuh/integrations/pull/131)
+**Code:** [Optimizely CSP integration](https://github.com/SAMsploit1/integrations/tree/feat/optimizely-csp-detection/integrations/optimizely_csp)
+**Write-up:** [Hunting the Optimizely JavaScript supply-chain attack with Wazuh](https://samsploit1.github.io/posts/optimizely-wazuh.html)
+
+Rule 100980 alerts on CSP reports naming any of the 12 published campaign domains or their subdomains. The lab used Wazuh manager image 4.14.10, reported revision `rc2`. All nine fixture checks passed. A separate file-ingestion test produced two level-10 alerts for enforced and report-only violations. The article includes three images of captured manager output. Browser delivery to a production CSP collector was outside the test.
 
 ## Pipeline / ideas
 
