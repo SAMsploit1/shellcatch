@@ -178,3 +178,4 @@ Rule 100980 alerts on CSP reports naming any of the 12 published campaign domain
 - **Scope:** CVE-2026-114938 runtime inventory and patch prioritization. Rules 112938–112940 use vendor build status, workload-visible CPU prerequisites, and verified mitigation state.
 - **Validation:** Wazuh 4.14.10 manager (internal revision rc2), 9/9 synthetic Logtest cases, five quiet controls. Disposable Codespace deleted. Live agent ingestion and runtime inventory collection remain unverified.
 - **Write-up:** Draft in the Heimdall workspace at `java4shell-wazuh-writeup.md`. Publication and Ambassador portal submission are pending.
+- **Publication:** The upstream PR was closed at the user's request. The [standalone repo](https://github.com/SAMsploit1/java4shell-wazuh) and [technical write-up](https://samsploit1.github.io/posts/java4shell-wazuh.html) are live. Ambassador portal submission is pending.
