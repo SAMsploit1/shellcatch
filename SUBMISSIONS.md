@@ -171,3 +171,10 @@ Rule 100980 alerts on CSP reports naming any of the 12 published campaign domain
 - SCA policy for an app with no stock CIS coverage — could fold into the
   `web_to_shell` integration's `sca/` slot (web-server hardening: PHP
   `disable_functions`, writable webroot, `www-data` shell)
+
+## Java4Shell runtime exposure triage (2026-11-18)
+
+- **Upstream submission:** [wazuh/integrations#132](https://github.com/wazuh/integrations/pull/132), verified open. Head `SAMsploit1:feat/java4shell-exposure` at `a9550f7`.
+- **Scope:** CVE-2026-114938 runtime inventory and patch prioritization. Rules 112938–112940 use vendor build status, workload-visible CPU prerequisites, and verified mitigation state.
+- **Validation:** Wazuh 4.14.10 manager (internal revision rc2), 9/9 synthetic Logtest cases, five quiet controls. Disposable Codespace deleted. Live agent ingestion and runtime inventory collection remain unverified.
+- **Write-up:** Draft in the Heimdall workspace at `java4shell-wazuh-writeup.md`. Publication and Ambassador portal submission are pending.
