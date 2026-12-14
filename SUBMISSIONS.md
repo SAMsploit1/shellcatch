@@ -15,7 +15,7 @@ Site: https://samsploit1.github.io/shellcatch/
 | 2026-11-06 | Ops content | wazuh-selfmon: Wazuh self-monitoring pack (probe, canary, out-of-band alerts, rules 100800-100819) | [detections/wazuh-selfmon](detections/wazuh-selfmon) | Built; 22/22 logtest, 7 fault scenarios reproduced on Azure 4.14.9; Published 2026-11-06 — [post](https://samsploit1.github.io/posts/wazuh-selfmon.html) · repo 35f653b |
 
 | 2026-11-17 | Detection content + write-up | Hunting the Optimizely JavaScript supply-chain attack with Wazuh | [PR #131](https://github.com/wazuh/integrations/pull/131) · [write-up](https://samsploit1.github.io/posts/optimizely-wazuh.html) | Open upstream. Wazuh 4.14.10 manager lab passed 9/9 fixture checks and produced two live rule 100980 alerts. |
-| 2026-12-12 | Detection content + lab + write-up | Detecting NemesIIS exploitation on IIS with Wazuh (CVE-2026-142748) | [repo](https://github.com/SAMsploit1/nemesiis-wazuh) · [write-up](https://samsploit1.github.io/posts/nemesiis-wazuh.html) | Built and verified; repo private; post drafted on blog branch `claude/nemesiis-wazuh-writeup`, not yet published |
+| 2026-12-14 | Detection content + lab + write-up | Did NemesIIS get in? Detecting CVE-2026-142748 exploitation with Wazuh | [repo](https://github.com/SAMsploit1/nemesiis-wazuh) · [write-up](https://samsploit1.github.io/posts/nemesiis-wazuh.html) | Published 2026-12-14 (blog PR #6); repo public; 32/32 logtest; 4 clean-room lab rebuilds; Ambassador portal submission pending |
 
 ---
 
@@ -181,10 +181,10 @@ Rule 100980 alerts on CSP reports naming any of the 12 published campaign domain
 - **Write-up:** Draft in the Heimdall workspace at `java4shell-wazuh-writeup.md`. Publication and Ambassador portal submission are pending.
 - **Publication:** The upstream PR was closed at the user's request. The [standalone repo](https://github.com/SAMsploit1/java4shell-wazuh) and [technical write-up](https://samsploit1.github.io/posts/java4shell-wazuh.html) are live. Ambassador portal submission is pending.
 
-## NemesIIS exploitation detection (2026-12-12)
+## NemesIIS exploitation detection (2026-12-14)
 
 - **Scope:** CVE-2026-142748, pre-auth RCE in ASP.NET on .NET Framework under IIS (patched 2026-12-08, CISA KEV 2026-12-09). 17 rules (114271–114296) across IIS W3C requests, Sysmon Event 1 and 11, and request/process correlation in both arrival orders. Stock decoders only.
-- **Code:** [SAMsploit1/nemesiis-wazuh](https://github.com/SAMsploit1/nemesiis-wazuh), commit `96c6b86`. Private until the write-up goes live.
-- **Validation:** Wazuh 4.14.11. 32/32 Logtest cases on an AWS manager and in a disposable Docker container (`tests/docker-replay.sh`). Three clean-room rebuilds of the AWS lab from the docs; the third ran with no manual steps and fired 11 NemesIIS rules live. 15/17 rules fired live across runs; 114282 and 114285 are Logtest-only. Defender blocked the emulator's download cradle and stock rule 62123 reported it.
-- **Lab:** CloudFormation + SSM (Wazuh manager on Ubuntu 24.04, Windows Server 2022 IIS endpoint with Sysmon). The PoC is a harmless telemetry emulator, deliberately not a working exploit. Teaching guide with exercises in `docs/LAB.md`.
-- **Write-up:** [Detecting NemesIIS exploitation on IIS with Wazuh](https://samsploit1.github.io/posts/nemesiis-wazuh.html), four dashboard screenshots. Drafted on blog branch `claude/nemesiis-wazuh-writeup`; publication and Ambassador portal submission pending.
+- **Code:** [SAMsploit1/nemesiis-wazuh](https://github.com/SAMsploit1/nemesiis-wazuh), public, `main` at `86ddeca`.
+- **Lab:** runs on any Wazuh 4.x manager and any Windows machine with IIS (`install-prereqs.ps1`, `setup-endpoint.ps1`, `run-emulation.ps1`, `tests/alerts.py`); Docker-only path for the rules; optional one-command AWS version that runs the same scripts. The PoC is a harmless telemetry emulator, deliberately not a working exploit.
+- **Validation:** Wazuh 4.14.11. 32/32 Logtest cases on a manager and in Docker. Four clean-room rebuilds from the docs; the last started from a bare Windows Server 2022 machine and fired 11 NemesIIS rules live. 15/17 rules fired live across runs; 114282 and 114285 are Logtest-only. Wazuh claims in the post checked against the v4.14.11 source; the 31108 ordering confirmed with `wazuh-logtest -v`.
+- **Write-up:** [Did NemesIIS get in? Detecting CVE-2026-142748 exploitation with Wazuh](https://samsploit1.github.io/posts/nemesiis-wazuh.html), published 2026-12-14 via [blog PR #6](https://github.com/SAMsploit1/SAMsploit1.github.io/pull/6). Ambassador portal submission pending.
