@@ -13,6 +13,9 @@ Site: https://samsploit1.github.io/shellcatch/
 | 2026-10-24 | Upstream PR | Web-to-shell integration for `wazuh/integrations` | [PR #122](https://github.com/wazuh/integrations/pull/122) | Open — awaiting review |
 | 2026-11-05 | Detection content + write-up | web-to-shell migrated to Wazuh 5.0 (Sigma rules, correlation monitors, tested on rc2) | [detections/web-to-shell/wazuh5](detections/web-to-shell/wazuh5) · [draft post](content/blog-wazuh5-migration.md) | Built and validated on a live 5.0.0-rc2 lab; not yet committed or published |
 | 2026-11-06 | Ops content | wazuh-selfmon: Wazuh self-monitoring pack (probe, canary, out-of-band alerts, rules 100800-100819) | [detections/wazuh-selfmon](detections/wazuh-selfmon) | Built; 22/22 logtest, 7 fault scenarios reproduced on Azure 4.14.9; Published 2026-11-06 — [post](https://samsploit1.github.io/posts/wazuh-selfmon.html) · repo 35f653b |
+| 2026-11-17 | Detection content + write-up | Hunting the Optimizely JavaScript supply-chain attack with Wazuh | [PR #131](https://github.com/wazuh/integrations/pull/131) · [write-up](https://samsploit1.github.io/posts/optimizely-wazuh.html) | Open upstream. Wazuh 4.14.10 manager lab passed 9/9 fixture checks and produced two live rule 100980 alerts. |
+| 2026-11-18 | Detection content + write-up | Finding Java4Shell patch priorities with Wazuh | [repo](https://github.com/SAMsploit1/java4shell-wazuh) · [write-up](https://samsploit1.github.io/posts/java4shell-wazuh.html) | Published; upstream PR #132 closed at the user's request; Ambassador portal submission pending |
+| 2026-12-14 | Detection content + lab + write-up | Did NemesIIS get in? Detecting CVE-2026-142748 exploitation with Wazuh | [repo](https://github.com/SAMsploit1/nemesiis-wazuh) · [write-up](https://samsploit1.github.io/posts/nemesiis-wazuh.html) | Published 2026-12-14 (blog PR #6); repo public; 32/32 logtest; 4 clean-room lab rebuilds; Ambassador portal submission pending |
 
 ---
 
@@ -149,6 +152,16 @@ via webhook. Optional rate-limited repair.
 **Next:** review [draft post](content/blog-wazuh-selfmon.md); dashboard + screenshots; decide whether to offer it to
 `wazuh/integrations` (needs the README template), but only when Vigan says so.
 
+
+## Contribution 6 — Optimizely campaign CSP detection (2026-11-17)
+
+**Type:** Wazuh ruleset, reproducible lab, and community write-up
+**Upstream:** [wazuh/integrations #131](https://github.com/wazuh/integrations/pull/131)
+**Code:** [Optimizely CSP integration](https://github.com/SAMsploit1/integrations/tree/feat/optimizely-csp-detection/integrations/optimizely_csp)
+**Write-up:** [Hunting the Optimizely JavaScript supply-chain attack with Wazuh](https://samsploit1.github.io/posts/optimizely-wazuh.html)
+
+Rule 100980 alerts on CSP reports naming any of the 12 published campaign domains or their subdomains. The lab used Wazuh manager image 4.14.10, reported revision `rc2`. All nine fixture checks passed. A separate file-ingestion test produced two level-10 alerts for enforced and report-only violations. The article includes three images of captured manager output. Browser delivery to a production CSP collector was outside the test.
+
 ## Pipeline / ideas
 
 - Port the ruleset to the Wazuh 5.0 Engine (YAML) and write up the migration —
@@ -186,3 +199,19 @@ article merged through [SAMsploit1.github.io#1](https://github.com/SAMsploit1/SA
 GitHub Pages deployment succeeded; the [live article](https://samsploit1.github.io/posts/mcp-wazuh-evidence.html)
 was verified against the merged source. No reply was sent to the reviewer.
 Independent host telemetry and end-to-end ingestion remain open.
+
+## Java4Shell runtime exposure triage (2026-11-18)
+
+- **Upstream submission:** [wazuh/integrations#132](https://github.com/wazuh/integrations/pull/132), verified open. Head `SAMsploit1:feat/java4shell-exposure` at `a9550f7`.
+- **Scope:** CVE-2026-114938 runtime inventory and patch prioritization. Rules 112938–112940 use vendor build status, workload-visible CPU prerequisites, and verified mitigation state.
+- **Validation:** Wazuh 4.14.10 manager (internal revision rc2), 9/9 synthetic Logtest cases, five quiet controls. Disposable Codespace deleted. Live agent ingestion and runtime inventory collection remain unverified.
+- **Write-up:** Draft in the Heimdall workspace at `java4shell-wazuh-writeup.md`. Publication and Ambassador portal submission are pending.
+- **Publication:** The upstream PR was closed at the user's request. The [standalone repo](https://github.com/SAMsploit1/java4shell-wazuh) and [technical write-up](https://samsploit1.github.io/posts/java4shell-wazuh.html) are live. Ambassador portal submission is pending.
+
+## NemesIIS exploitation detection (2026-12-14)
+
+- **Scope:** CVE-2026-142748, pre-auth RCE in ASP.NET on .NET Framework under IIS (patched 2026-12-08, CISA KEV 2026-12-09). 17 rules (114271–114296) across IIS W3C requests, Sysmon Event 1 and 11, and request/process correlation in both arrival orders. Stock decoders only.
+- **Code:** [SAMsploit1/nemesiis-wazuh](https://github.com/SAMsploit1/nemesiis-wazuh), public, `main` branch.
+- **Lab:** runs on any Wazuh 4.x manager and any Windows machine with IIS (`install-prereqs.ps1`, `setup-endpoint.ps1`, `run-emulation.ps1`, `tests/alerts.py`); Docker-only path for the rules; optional one-command AWS version that runs the same scripts. The PoC is a harmless telemetry emulator, deliberately not a working exploit.
+- **Validation:** Wazuh 4.14.11. 32/32 Logtest cases on a manager and in Docker. Four clean-room rebuilds from the docs; the last started from a bare Windows Server 2022 machine and fired 11 NemesIIS rules live. 15/17 rules fired live across runs; 114282 and 114285 are Logtest-only. Wazuh claims in the post checked against the v4.14.11 source; the 31108 ordering confirmed with `wazuh-logtest -v`.
+- **Write-up:** [Did NemesIIS get in? Detecting CVE-2026-142748 exploitation with Wazuh](https://samsploit1.github.io/posts/nemesiis-wazuh.html), published 2026-12-14 via [blog PR #6](https://github.com/SAMsploit1/SAMsploit1.github.io/pull/6). Ambassador portal submission pending.
