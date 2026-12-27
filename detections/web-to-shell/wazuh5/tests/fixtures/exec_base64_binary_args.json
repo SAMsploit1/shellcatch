@@ -1,0 +1,73 @@
+{
+  "@timestamp": "2026-12-27T19:56:17.802546013Z",
+  "event": {
+    "action": "started",
+    "category": [
+      "process"
+    ],
+    "code": "SYSCALL",
+    "kind": "event",
+    "outcome": "success",
+    "sequence": 2138,
+    "start": "2026-12-27T19:56:11.222000Z",
+    "type": [
+      "start"
+    ]
+  },
+  "host": {
+    "architecture": "aarch64"
+  },
+  "process": {
+    "args": [
+      "base64",
+      "-d"
+    ],
+    "args_count": 2,
+    "command_line": "base64 -d",
+    "executable": "/usr/bin/base64",
+    "exit_code": 0,
+    "name": "base64",
+    "parent": {
+      "pid": 36254
+    },
+    "pid": 36257,
+    "title": "base64 -d",
+    "working_directory": "/var/www/html/uploads"
+  },
+  "rule": {
+    "name": "web_exec_php"
+  },
+  "user": {
+    "effective": {
+      "group": {
+        "id": "33"
+      },
+      "id": "33",
+      "name": "www-data"
+    },
+    "group": {
+      "id": "33"
+    }
+  },
+  "wazuh": {
+    "event": {
+      "id": "260b57a0-db58-46cd-b1b1-fb6a2b93f9d3"
+    },
+    "integration": {
+      "category": "system-activity",
+      "decoders": [
+        "decoder/core-wazuh-message/0",
+        "decoder/auditd/0",
+        "decoder/auditd-syscall/0"
+      ],
+      "name": "auditd"
+    },
+    "protocol": {
+      "location": "/var/log/audit/audit.log",
+      "queue": 49
+    },
+    "space": {
+      "name": "standard"
+    }
+  }
+}
