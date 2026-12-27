@@ -6,8 +6,9 @@ the 4.x correlation rebuilt as Alerting monitors. Same detections, same three
 layers, tested against real events from a live 5.0 lab.
 
 **Tested on:** Wazuh 5.0.0-rc2 all-in-one (manager, indexer, dashboard) and a
-5.0.0-rc2 agent on Ubuntu 24.04, nginx + PHP 8.3-FPM + Node.js 18. 5.0 is not
-GA yet: re-check the [known issues](#known-issues-on-500-rc2) on later builds.
+5.0.0-rc2 agent on Ubuntu 24.04, nginx + PHP 8.3-FPM + Node.js 18. The rules
+and test suite also pass on 5.0.0 final (Docker, 2026-12-27). The
+[known issues](#known-issues-on-500-rc2) have not been re-checked on final.
 
 ```
 wazuh5/
@@ -15,8 +16,8 @@ wazuh5/
 ├── monitors/      4 correlation monitors (Alerting bucket-level monitors)
 ├── tools/w2s.py   deploy, promote, test, detector, monitors (stdlib + PyYAML)
 └── tests/
-    ├── cases.json      26 cases: expected findings per event (8 are negatives)
-    ├── fixtures/       26 normalized events captured from the live lab
+    ├── cases.json      27 cases: expected findings per event (8 are negatives)
+    ├── fixtures/       27 normalized events captured from the live lab
     ├── drive.sh        produces those events on the lab victim
     └── attack-sequence.sh  end-to-end scenario for the monitors
 ```
@@ -54,7 +55,7 @@ On the manager (or any host that reaches the indexer), from `tools/`:
 
 ```bash
 sudo python3 w2s.py deploy ../rules            # draft: integration + 15 rules, then promote to test
-sudo python3 w2s.py test ../tests/cases.json   # 26/26 expected
+sudo python3 w2s.py test ../tests/cases.json   # 27/27 expected
 sudo python3 w2s.py promote test               # test -> custom (production)
 sudo python3 w2s.py detector                   # detector over both event indices
 sudo python3 w2s.py monitors ../monitors       # correlation monitors

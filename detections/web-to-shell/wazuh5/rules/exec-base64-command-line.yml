@@ -16,13 +16,16 @@ logsource:
   category: process_creation
   service: auditd
 detection:
-  condition: web_exec and decode and not reverse_shell
+  condition: web_exec and decode and not reverse_shell and not base64_itself
   web_exec:
     wazuh.integration.name: auditd
     event.action: started
     rule.name: [web_exec_php, web_exec_node]
   decode:
     process.command_line|contains: ["base64 -d", "base64 --decode", "base64 -di", "base64 -id"]
+  # One finding per event: the base64 binary has its own rule (exec-base64-binary).
+  base64_itself:
+    process.name: base64
   # One finding per event: the reverse-shell rule already covers these.
   reverse_shell:
     process.command_line|contains: ["/dev/tcp/", "/dev/udp/", "mkfifo ", "sh -i", "bash -i"]

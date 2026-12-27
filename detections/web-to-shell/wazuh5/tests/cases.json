@@ -658,5 +658,35 @@
    }
   },
   "expect": []
+ },
+ {
+  "name": "exec_base64_binary_args",
+  "expect": [
+   "Web-to-shell: base64 decoding"
+  ],
+  "capture": {
+   "bool": {
+    "filter": [
+     {
+      "terms": {
+       "rule.name": [
+        "web_exec_php",
+        "web_exec_node"
+       ]
+      }
+     },
+     {
+      "term": {
+       "process.name": "base64"
+      }
+     },
+     {
+      "exists": {
+       "field": "process.command_line"
+      }
+     }
+    ]
+   }
+  }
  }
 ]
